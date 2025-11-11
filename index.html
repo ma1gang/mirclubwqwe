@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><head><title>Личный кабинет</title>  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../anim.css" />
+</head><body class="page" data-theme="default">  <header class="header container">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="MIRCLUB" /><span class="boost">boost</span></a>
+    <nav class="nav">
+      <a href="../services.html">Услуги</a>
+      <a href="../pages/about.html">О нас</a>
+      <a href="../pages/reviews.html">Отзывы</a>
+      <a href="../cabinet/index.html">Личный кабинет</a>
+      <div class="theme-toggle" id="themeToggle" role="tablist" aria-label="Theme toggle">
+        <button data-theme="light" role="tab">Светлая</button>
+        <button data-theme="default" role="tab" class="active">Обычная</button>
+        <button data-theme="dark" role="tab">Тёмная</button>
+      </div>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </header>
+  <nav class="mnav" id="mnav">
+    <a href="../index.html#services">Услуги</a>
+    <a href="../pages/about.html">О нас</a>
+    <a href="../pages/reviews.html">Отзывы</a>
+    <a href="../cabinet/index.html">Личный кабинет</a>
+    <div class="theme-toggle mt8" id="themeToggleM">
+      <button data-theme="light">Светлая</button>
+      <button data-theme="default" class="active">Обычная</button>
+      <button data-theme="dark">Тёмная</button>
+    </div>
+  </nav><section class="container" style="padding:24px 0"><div class="glass" style="padding:18px">Личный кабинет (демо).</div></section>  
+  <section class="socials container">
+    <div class="glass">
+      <div class="socials__intro">
+        <h3>Мы в соц сетях</h3>
+        <p class="muted">Подписывайтесь, чтобы не пропустить акции, новости и промо‑предложения.</p>
+      </div>
+      <div class="socials__links">
+        <a class="btn btn--ghost" href="#">YouTube</a>
+        <a class="btn btn--ghost" href="#">Twitch</a>
+        <a class="btn btn--ghost" href="#">VK</a>
+        <a class="btn btn--ghost" href="#">Telegram</a>
+        <a class="btn btn--ghost" href="#">Discord</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="fcol">
+        <img src="../assets/logo.svg" class="f-logo" alt="MIRCLUB" />
+        <p class="muted small">Профессиональный буст рейтинга от PRO-геймеров.</p>
+      </div>
+      <div class="fcol"><h5>Политика</h5><a href="#">Правила и условия</a><a href="#">Соглашение</a><a href="#">Конфиденциальность</a><a href="#">Возврат</a></div>
+      <div class="fcol"><h5>Информация</h5><a href="#">FAQ</a><a href="#">Работа бустёров</a><a href="#">Оплата</a></div>
+      <div class="fcol"><h5>Оплата</h5><img src="../assets/payments.svg" alt="Payments"/></div>
+    </div>
+    <div class="container copy">© <span id="year"></span> MIRCLUB</div>
+  </footer><script src="../app.js"></script><script src="../anim.js"></script></body></html>

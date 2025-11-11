@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Услуги по Dota 2 | MIRCLUB boost</title>
+    <link rel="icon" href="../assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../anim.css" />
+    <style>
+        /* ===== КРИТИЧЕСКИЕ ПЕРЕМЕННЫЕ ТЕМЫ ===== */
+        :root {
+            --bg: #0a0b10;
+            --surface: #111627;
+            --surface-weak: #0c1220;
+            --ink: #edf1ff;
+            --muted: #9aa3b2;
+            --accent1: #8b5cf6;
+            --accent2: #34d399;
+            --btn-bg: var(--accent1);
+            --btn-text: #ffffff;
+            --border: rgba(255,255,255,.10);
+            --control-active: rgba(255,255,255,.16);
+            --edge: 24px;
+        }
+        /* ===== БАЗА СТРАНИЦЫ ===== */
+        * { box-sizing: border-box; transition: background-color .3s, color .3s, border-color .3s; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(153, 51, 255, 0.06), transparent 20%),
+                        radial-gradient(circle at 80% 70%, rgba(0, 247, 255, 0.04), transparent 20%),
+                        var(--bg);
+            color: var(--ink);
+            font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .bg { position: fixed; inset: 0; pointer-events: none; z-index: -1; mix-blend-mode: screen; opacity: 0.5; }
+        .fx-1 { background: radial-gradient(600px 300px at 20% 15%, rgba(139, 92, 246, 0.35), transparent 70%); }
+        .fx-2 { background: radial-gradient(700px 400px at 80% 10%, rgba(52, 211, 153, 0.25), transparent 70%); }
+        .fx-3 { background: radial-gradient(900px 500px at 50% 90%, rgba(255, 92, 243, 0.15), transparent 70%); }
+        .container {
+            max-width: 1200px;
+            margin: 28px auto;
+            padding: 0 var(--edge);
+        }
+        /* ===== ШАПКА ===== */
+        .header {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            height: 92px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            z-index: 9999 !important;
+            background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(10,10,15,.25)) !important;
+            backdrop-filter: blur(8px) !important;
+            border-bottom: none !important;
+            box-shadow: none !important;
+        }
+        .header.container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+        .header .nav { margin: 0 auto; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px; }
+        .brand img { height: 28px; }
+        .brand .boost { opacity: .8; }
+        .nav { display: flex; gap: 18px; align-items: center; }
+        .nav a { color: var(--ink); text-decoration: none; opacity: .85; }
+        .nav a:hover { opacity: 1; }
+        .lang { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 14px; background: transparent; color: var(--ink); font-weight: 800; opacity: .95; border: 1px solid transparent; }
+        .lang .caret { opacity: .65; margin-left: 6px; font-size: 12px; }
+        .header .lang { position: absolute; right: 120px; top: 50%; transform: translateY(-50%); z-index: 10011; }
+        .header .brand { position: absolute; left: var(--edge); top: 50%; transform: translateY(-50%); z-index: 10010; }
+        .btn--ghost { background: white; color: var(--accent1); border: 0; padding: 8px 18px; border-radius: 28px; box-shadow: 0 6px 20px rgba(139, 92, 246, .12); font-weight: 800; text-decoration: none; }
+        .header .btn--ghost { position: absolute; right: var(--edge); top: 50%; transform: translateY(-50%); z-index: 10010; }
+        body { padding-top: 92px; } /* Учитываем высоту фиксированной шапки */
+        /* ===== СТИЛИ КАЛЬКУЛЯТОРА ===== */
+        .title {
+            text-align: center;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .glass {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.05));
+            border-radius: 12px;
+            padding: 18px;
+            border: 1px solid var(--border);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 24px;
+            align-items: start;
+        }
+        /* Rank avatar images */
+        .rank-icon img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+            display: block;
+        }
+        .category-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .category-buttons .btn {
+                padding:14px 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: transparent;
+            color: #cfe;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .category-buttons .btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .category-buttons .btn.active {
+            background: linear-gradient(90deg, #00f7ff, #9b59b6);
+            color: #041017;
+            box-shadow: 0 6px 20px rgba(155, 89, 182, 0.18);
+        }
+        .title--lg {
+            font-size: 2.2rem;
+            color: #00f7ff;
+            text-align: center;
+            margin: 18px 0;
+        }
+        input[type=range].slider-input {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 12px;
+            background: linear-gradient(90deg, rgba(0,247,255,0.18) 0%, rgba(155,89,182,0.12) 100%);
+            border-radius: 10px;
+            width: 100%;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+            padding: 0;
+        }
+        input[type=range].slider-input:focus { outline: none; }
+        input[type=range].slider-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle at 30% 30%, #fff, #e6faff 40%);
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.95);
+            box-shadow: 0 6px 20px rgba(155,89,182,0.25), 0 0 18px rgba(0,247,255,0.12);
+            margin-top: -4px;
+            cursor: pointer;
+        }
+        input[type=range].slider-input::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle at 30% 30%, #fff, #e6faff 40%);
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.95);
+            box-shadow: 0 6px 20px rgba(155,89,182,0.25), 0 0 18px rgba(0,247,255,0.12);
+            cursor: pointer;
+        }
+        /* Fill track for WebKit (visual progress) */
+        input[type=range].slider-input::-webkit-slider-runnable-track { height: 12px; border-radius: 10px; }
+        .option {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: #bfe;
+            margin: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .option.option-checked {
+            background: linear-gradient(90deg, #00f7ff22, #9b59b622);
+            border-color: rgba(0, 247, 255, 0.25);
+        }
+        /* Hover / appearance enhancements */
+        .option {
+            transform: translateY(0);
+        }
+        .option:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45), 0 6px 18px rgba(155,89,182,0.08) inset;
+            background: rgba(255,255,255,0.04);
+        }
+        .option .option-icon {
+            width: 20px; height: 20px; border-radius: 50%; background: rgba(0,247,255,0.08); display:inline-flex; align-items:center; justify-content:center; font-weight:800; color:#cfe; margin-right:8px; transition: all .15s ease;
+        }
+        .option.option-checked { box-shadow: 0 8px 24px rgba(155,89,182,0.12); }
+        .option.option-checked .option-icon { background: linear-gradient(90deg,#00f7ff,#9b59b6); color:#041017; }
+    /* Socials banner styles to match main page */
+    .socials .glass { display:flex; gap:18px; align-items:center; justify-content:space-between; padding:18px; border-radius:12px; }
+    .socials__intro { max-width: 65%; }
+    .socials__intro h3 { margin:0 0 6px; font-size:1.1rem; }
+    .socials__intro p { margin:0; color:var(--muted); }
+    .socials__links { display:flex; gap:10px; align-items:center; }
+    .socials__links .btn--ghost { border-radius: 20px; padding:8px 14px; background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color:var(--ink); }
+    @media (max-width:800px) { .socials .glass { flex-direction:column; align-items:flex-start; } .socials__intro { max-width:100%; margin-bottom:10px; } }
+    /* Remove top border from the first main glass panel (under header) to hide thin strip */
+    .container > .grid > div > .glass { border-top: none !important; }
+    /* Collapse gap between banner and main container to avoid visible strip */
+    .banner-ticker + .container { margin-top: 0 !important; }
+        .option .option-icon {
+            opacity: 0;
+            width: 18px;
+            height: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity .18s ease;
+            font-weight: 700;
+            margin-right: 6px;
+        }
+        .option.option-checked .option-icon {
+            opacity: 1;
+        }
+        aside .glass {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #finalPrice {
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: #fff;
+            background: transparent;
+        }
+        .btn {
+            cursor: pointer;
+        }
+        .order-btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background .3s, color .3s, transform .2s;
+        }
+        .order-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, var(--accent1), var(--accent2));
+        }
+        .delivery-time {
+            color: var(--muted);
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+        .mmr-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .mmr-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .mmr-input-group label {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        .mmr-input-group input {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--ink);
+            font-size: 1rem;
+        }
+        .rank-display {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .rank-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #2c2c2c;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        .rank-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .rank-name {
+            font-weight: 600;
+            color: #fff;
+        }
+        .rank-mmr {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        .price-breakdown {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+        }
+        .price-label {
+            color: var(--muted);
+        }
+        .price-value {
+            font-weight: 600;
+            color: #fff;
+        }
+        /* ===== ФУТЕР ===== */
+        @media (max-width: 800px) {
+            .grid { grid-template-columns: 1fr !important; }
+            .title { font-size: 2rem; }
+            .header .lang { display: none; } /* Скрываем язык на мобильных */
+            .header .brand { left: 12px; }
+            .header .btn--ghost { right: 12px; }
+            body { padding-top: 64px; }
+            .header { height: 64px !important; }
+        }
+    </style>
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme3') || 'default';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+</head>
+<body class="page" data-theme="default">
+    <div class="bg fx-1"></div>
+    <div class="bg fx-2"></div>
+    <div class="bg fx-3"></div>
+                        <header class="header container header--glass">
+        <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="MIRCLUB" loading="lazy" decoding="async" /></a>
+        <nav class="nav">
+    <a href="../services.html">Услуги</a>
+            <a href="../pages/training.html">Обучение</a>
+            <a href="../pages/accounts.html">Аккаунты</a>
+            <a href="../pages/mirloyalty.html">MIRLOYALTY</a>
+            <a href="../pages/team.html">Наша команда</a>
+            <a href="#reviews">Отзывы</a>
+            <!-- language selector placed near the right-side CTA -->
+            <div class="lang" aria-hidden="true">RU <span class="caret">▾</span></div>
+            <div class="theme-toggle" id="themeToggle" role="tablist" aria-label="Theme toggle" style="display:none;">
+                <button data-theme="light" role="tab">Светлая</button>
+                <button data-theme="default" role="tab" class="active">Обычная</button>
+                <button data-theme="dark" role="tab">Тёмная</button>
+            </div>
+            <a class="btn btn--ghost" href="#">Войти</a>
+        </nav>
+        <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </header>
+    <nav class="mnav" id="mnav">
+    <a href="../services.html">Услуги</a>
+        <a href="../pages/training.html">Обучение</a>
+        <a href="../pages/accounts.html">Аккаунты</a>
+        <a href="../pages/mirloyalty.html">MIRLOYALTY</a>
+        <a href="../pages/team.html">Наша команда</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="../cabinet/index.html">Личный кабинет</a>
+        <div class="theme-toggle mt8" id="themeToggleM">
+            <button data-theme="light">Светлая</button>
+            <button data-theme="default" class="active">Обычная</button>
+            <button data-theme="dark">Тёмная</button>
+        </div>
+        <div class="mt8 lang">RU</div>
+    </nav>
+<section class="banner-ticker" id="bannerTicker">
+    <div class="ticker-track" id="tickerTrack">
+    <a class="tile" href="./dota2.html#ranks"><img src="../assets/brand-dota.svg" alt="dota" loading="lazy" decoding="async"><span>Dota 2 — буст рейтинга</span></a>
+    <a class="tile" href="./valorant.html"><img src="../assets/brand-valorant.svg" alt="valorant" loading="lazy" decoding="async"><span>Valorant — ранги</span></a>
+    <a class="tile" href="./cs2.html"><img src="../assets/brand-cs2.svg" alt="cs2" loading="lazy" decoding="async"><span>CS2 — победы</span></a>
+    <a class="tile" href="./overwatch2.html"><img src="../assets/brand-overwatch2.svg" alt="overwatch" loading="lazy" decoding="async"><span>Overwatch 2 — услуги</span></a>
+    <a class="tile" href="./dota2.html#ranks"><img src="../assets/brand-dota.svg" alt="dota" loading="lazy" decoding="async"><span>Dota 2 — буст рейтинга</span></a>
+    <a class="tile" href="./valorant.html"><img src="../assets/brand-valorant.svg" alt="valorant" loading="lazy" decoding="async"><span>Valorant — ранги</span></a>
+    <a class="tile" href="./cs2.html"><img src="../assets/brand-cs2.svg" alt="cs2" loading="lazy" decoding="async"><span>CS2 — победы</span></a>
+    <a class="tile" href="./overwatch2.html"><img src="../assets/brand-overwatch2.svg" alt="overwatch" loading="lazy" decoding="async"><span>Overwatch 2 — услуги</span></a>
+    </div>
+</section>
+    <section class="container" style="padding: 40px 0;">
+        <h1 class="title">DOTA 2 — УСЛУГИ</h1>
+    </section>
+    <section class="container">
+        <div class="grid">
+            <div>
+                <div class="glass">
+                    <div class="category-buttons" id="serviceButtons"></div>
+                    <div class="mmr-inputs">
+                        <div class="mmr-input-group" id="currentMmrGroup">
+                            <label for="currentMmrInput">Начальный MMR</label>
+                            <input type="number" id="currentMmrInput" min="0" placeholder="Введите начальный MMR">
+                            <div class="rank-display" id="currentRankDisplay">
+                                <div class="rank-icon"><img src="../assets/avatars/New folder (2)/herald_1.png" alt="Herald 1"></div>
+                                <div class="rank-info">
+                                    <div class="rank-name">-</div>
+                                    <div class="rank-mmr">-</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mmr-input-group" id="targetMmrInputGroup" style="display: none;">
+                            <label for="targetMmrInput">Конечный MMR</label>
+                            <input type="number" id="targetMmrInput" min="0" placeholder="Введите конечный MMR">
+                            <div class="rank-display" id="targetRankDisplay">
+                                <div class="rank-icon"><img src="../assets/avatars/New folder (2)/herald_1.png" alt="Herald 1"></div>
+                                <div class="rank-info">
+                                    <div class="rank-name">-</div>
+                                    <div class="rank-mmr">-</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Поле ввода MMR для поднятия порядочности -->
+                        <div class="mmr-input-group" id="behaviorMmrInputGroup" style="display: none;">
+                            <label for="behaviorCurrentMmrInput">Введите свою начальную порядочность</label>
+                            <input type="number" id="behaviorCurrentMmrInput" min="0" placeholder="введите свою начальную порядочность">
+                            <div id="behaviorHint" class="muted small" style="margin-top:6px; display:none;">Введите порядочность и нажмите Enter для подсчёта</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 18px;">
+                        <div id="hoursDisplay" class="title title--lg">30 MMR</div>
+                        <input type="range" id="hoursSlider" min="30" max="13000" value="30" class="slider-input" style="width:100%">
+                        <div style="height:8px"></div>
+                    </div>
+                    <div id="optionsContainer" style="margin-top:18px;"></div>
+                </div>
+            </div>
+            <aside>
+                <div class="glass" style="padding: 18px; text-align: center;">
+                    <div id="finalPrice" class="title title--lg">1,30 ₽</div>
+                    <div class="price-breakdown">
+                        <div class="price-item">
+                            <span class="price-label">Клиент:</span>
+                            <span id="clientPrice" class="price-value">0 ₽</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">Бустер:</span>
+                            <span id="boosterPrice" class="price-value">0 ₽</span>
+                        </div>
+                    </div>
+                    <button class="order-btn">Оформить заказ</button>
+                    <div class="delivery-time">Срок выполнения: от 2 дней</div>
+                </div>
+            </aside>
+        </div>
+    </section>
+        <!-- avatars gallery removed per request; avatars will be shown in rank displays -->
+
+    <section class="promo container">
+    <div class="promo__inner glass">
+        <div class="promo__content">
+            <h3><span class="accent">ЗАРЕГИСТРИРУЙСЯ</span><br>И ПОЛУЧИ MIRCOIN’ОВ ×100</h3>
+            <p class="muted">У нас есть своя валюта “Mircoin”, которую можно получить за выполненные задания из личного кабинета, а потом оплатить ими 50% любой покупки.</p>
+            <a class="btn ripple" href="../pages/contacts.html">Забрать всё</a>
+        </div>
+        <div class="promo__card">
+            <div class="promo__badge">Новое</div>
+            <img class="promo__img" src="../cabinet/morflax-studio (2) 1.png" alt="morflax" />
+            <div class="promo__caption">×100</div>
+        </div>
+    </div>
+</section>
+
+        <section class="socials container">
+            <div class="glass">
+                <div class="socials__intro">
+                    <h3>Мы в соц сетях</h3>
+                    <p class="muted">Подписывайтесь, чтобы не пропустить акции, новости и промо‑предложения.</p>
+                </div>
+                <div class="socials__links">
+                    <a class="btn btn--ghost" href="#">YouTube</a>
+                    <a class="btn btn--ghost" href="#">Twitch</a>
+                    <a class="btn btn--ghost" href="#">VK</a>
+                    <a class="btn btn--ghost" href="#">Telegram</a>
+                    <a class="btn btn--ghost" href="#">Discord</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+        <div class="footer__inner">
+            <div class="fcol">
+                <img src="../assets/logo.svg" class="f-logo" alt="MIRCLUB" />
+                <p class="muted small">Профессиональный буст рейтинга от PRO-геймеров.</p>
+            </div>
+            <div class="fcol"><h5>Политика</h5><a href="#">Правила и условия</a><a href="#">Соглашение</a><a href="#">Конфиденциальность</a><a href="#">Возврат</a></div>
+            <div class="fcol"><h5>Информация</h5><a href="#">FAQ</a><a href="#">Работа бустёров</a><a href="#">Оплата</a></div>
+            <div class="fcol"><h5>Оплата</h5><img src="../assets/payments.svg" alt="Payments"/></div>
+        </div>
+        <div class="container copy">© <span id="year"></span> MIRCLUB</div>
+    </footer>
+    <script>
+        // --- ДАННЫЕ ИЗ ТЗ ---
+        const services = {
+            dota2: {
+                boost: {
+                    name: "Буст (обычный буст MMR)",
+                    type: "dota2",
+                    subtype: "boost",
+                    // Слайдер теперь управляет конечным MMR, шаг изменен на 30
+                    slider: { min: 0, max: 13000, step: 30, unit: "mmr", displayUnit: "MMR", valueDisplay: (v) => `${v} MMR` },
+                    pricePerUnit: {
+                        client: [
+                            { min: 30, max: 2000, price: 130 },
+                            { min: 2001, max: 3000, price: 160 },
+                            { min: 3001, max: 3500, price: 200 },
+                            { min: 3501, max: 4000, price: 250 },
+                            { min: 4001, max: 4500, price: 300 },
+                            { min: 4501, max: 5000, price: 350 },
+                            { min: 5001, max: 5500, price: 450 },
+                            { min: 5501, max: 6000, price: 600 },
+                            { min: 6001, max: 6500, price: 650 },
+                            { min: 6501, max: 7000, price: 700 },
+                            { min: 7001, max: 7500, price: 850 },
+                            { min: 7501, max: 8000, price: 1000 },
+                            { min: 8001, max: 8500, price: 1100 },
+                            { min: 8501, max: 9000, price: 1200 },
+                            { min: 9001, max: 9500, price: 1700 },
+                            { min: 9501, max: 10000, price: 2300 },
+                            { min: 10001, max: 10500, price: 3000 },
+                            { min: 10501, max: 11000, price: 3700 },
+                            { min: 11001, max: 11500, price: 4500 },
+                            { min: 11501, max: 12000, price: 6000 },
+                            { min: 12001, max: 12500, price: 8000 },
+                            { min: 12501, max: 13000, price: 9000 },
+                        ],
+                        booster: [
+                            { min: 30, max: 2000, price: 90 },
+                            { min: 2001, max: 3000, price: 100 },
+                            { min: 3001, max: 3500, price: 130 },
+                            { min: 3501, max: 4000, price: 140 },
+                            { min: 4001, max: 4500, price: 180 },
+                            { min: 4501, max: 5000, price: 200 },
+                            { min: 5001, max: 5500, price: 250 },
+                            { min: 5501, max: 6000, price: 300 },
+                            { min: 6001, max: 6500, price: 350 },
+                            { min: 6501, max: 7000, price: 400 },
+                            { min: 7001, max: 7500, price: 500 },
+                            { min: 7501, max: 8000, price: 600 },
+                            { min: 8001, max: 8500, price: 700 },
+                            { min: 8501, max: 9000, price: 800 },
+                            { min: 9001, max: 9500, price: 1000 },
+                            { min: 9501, max: 10000, price: 1200 },
+                            { min: 10001, max: 10500, price: 1800 },
+                            { min: 10501, max: 11000, price: 2500 },
+                            { min: 11001, max: 11500, price: 3000 },
+                            { min: 11501, max: 12000, price: 4000 },
+                            { min: 12001, max: 12500, price: 5000 },
+                            { min: 12501, max: 13000, price: 6000 },
+                        ],
+                        pfb: [
+                            { min: 30, max: 2000, price: 125 },
+                            { min: 2001, max: 3000, price: 150 },
+                            { min: 3001, max: 3500, price: 185 },
+                            { min: 3501, max: 4000, price: 250 },
+                            { min: 4001, max: 4500, price: 300 },
+                            { min: 4501, max: 5000, price: 330 },
+                            { min: 5001, max: 5500, price: 400 },
+                            { min: 5501, max: 6000, price: 550 },
+                            { min: 6001, max: 6500, price: 600 },
+                            { min: 6501, max: 7000, price: 650 },
+                            { min: 7001, max: 7500, price: 750 },
+                            { min: 7501, max: 8000, price: 850 },
+                            { min: 8001, max: 8500, price: 950 },
+                            { min: 8501, max: 9000, price: 1500 },
+                            { min: 9001, max: 9500, price: 1750 },
+                            { min: 9501, max: 10000, price: 2000 },
+                            { min: 10001, max: 10500, price: 2500 },
+                            { min: 10501, max: 11000, price: 3000 },
+                            { min: 11001, max: 11500, price: 3500 },
+                            { min: 11501, max: 12000, price: 4000 },
+                            { min: 12001, max: 12500, price: 5000 },
+                            { min: 12501, max: 13000, price: 6000 },
+                        ]
+                    },
+                    options: [
+                        { key: "double_tokens", label: "ДВОЙНЫЕ ЖЕТОНЫ", multiplier: 0.50 },
+                        { key: "trophy", label: "ТРОФЕЙ < 40 LVL", multiplier: 0.50 },
+                        { key: "heroes", label: "НА ВАШИХ ПЕРСОНАЖАХ", multiplier: 0.30 },
+                        { key: "position", label: "НА ВАШЕЙ ПОЗИЦИИ", multiplier: 0.50 },
+                        { key: "stream", label: "ИГРАТЬ СО СТРИМОМ", multiplier: 0.25 },
+                        { key: "behavior8k", label: "ПОРЯДОЧНОСТЬ < 8000", multiplier: 0.20 },
+                        { key: "behavior6k", label: "ПОРЯДОЧНОСТЬ < 6000", multiplier: 0.40 },
+                    ],
+                    calculatePrice: function(basePrice, units, selectedOptions, currentMmr, targetMmr) {
+                        // units - разница targetMmr - currentMmr
+                        // basePrice - цена за 100 MMR
+                        let totalMultiplier = 1.0;
+                        selectedOptions.forEach(optKey => {
+                            const opt = this.options.find(o => o.key === optKey);
+                            if (opt) totalMultiplier += opt.multiplier;
+                        });
+                        // Цена = (разница MMR / 100) * цена_за_100_MMR * мультипликатор
+                        const mmrDiff = targetMmr - currentMmr;
+                        if (mmrDiff <= 0) return 0; // Невозможно бустить ниже или равный MMR
+                        return (mmrDiff / 100) * basePrice * totalMultiplier;
+                    }
+                },
+                calibration: {
+                    name: "КАЛИБРОВКА АККАУНТА",
+                    type: "dota2",
+                    subtype: "calibration",
+                    // calibration limited to max 100 matches
+                    slider: { min: 1, max: 100, step: 1, unit: "matches", displayUnit: "МАТЧЕЙ", valueDisplay: (v) => `${v} МАТЧЕЙ` },
+                    pricePerUnit: {
+                        client: [
+                            { min: 0, max: 2000, price: 70 },
+                            { min: 2001, max: 3000, price: 90 },
+                            { min: 3001, max: 4000, price: 100 },
+                            { min: 4001, max: 4500, price: 120 },
+                            { min: 4501, max: 5000, price: 130 },
+                            { min: 5001, max: 5500, price: 150 },
+                            { min: 5501, max: 6000, price: 200 },
+                            { min: 6001, max: 6500, price: 250 },
+                            { min: 6501, max: 7000, price: 350 },
+                            { min: 7001, max: 7500, price: 450 },
+                            { min: 7501, max: 8000, price: 500 },
+                            { min: 8001, max: 8500, price: 600 },
+                            { min: 8501, max: 9000, price: 750 },
+                            { min: 9001, max: 9500, price: 1000 },
+                            { min: 9501, max: 10000, price: 1250 },
+                            { min: 10001, max: 10500, price: 1500 },
+                            { min: 10501, max: 11000, price: 1800 },
+                            { min: 11001, max: 11500, price: 2500 },
+                            { min: 11501, max: 12000, price: 3000 },
+                            { min: 12001, max: 12500, price: 4000 },
+                            { min: 12501, max: 13000, price: 5000 },
+                        ],
+                        booster: [
+                            { min: 0, max: 2000, price: 40 },
+                            { min: 2001, max: 3000, price: 50 },
+                            { min: 3001, max: 4000, price: 60 },
+                            { min: 4001, max: 4500, price: 70 },
+                            { min: 4501, max: 5000, price: 80 },
+                            { min: 5001, max: 5500, price: 100 },
+                            { min: 5501, max: 6000, price: 130 },
+                            { min: 6001, max: 6500, price: 150 },
+                            { min: 6501, max: 7000, price: 200 },
+                            { min: 7001, max: 7500, price: 250 },
+                            { min: 7501, max: 8000, price: 300 },
+                            { min: 8001, max: 8500, price: 350 },
+                            { min: 8501, max: 9000, price: 400 },
+                            { min: 9001, max: 9500, price: 500 },
+                            { min: 9501, max: 10000, price: 700 },
+                            { min: 10001, max: 10500, price: 900 },
+                            { min: 10501, max: 11000, price: 1200 },
+                            { min: 11001, max: 11500, price: 1500 },
+                            { min: 11501, max: 12000, price: 1800 },
+                            { min: 12001, max: 12500, price: 2500 },
+                            { min: 12501, max: 13000, price: 3000 },
+                        ],
+                        pfb: [
+                            { min: 0, max: 2000, price: 55 },
+                            { min: 2001, max: 3000, price: 65 },
+                            { min: 3001, max: 4000, price: 75 },
+                            { min: 4001, max: 4500, price: 90 },
+                            { min: 4501, max: 5000, price: 100 },
+                            { min: 5001, max: 5500, price: 135 },
+                            { min: 5501, max: 6000, price: 165 },
+                            { min: 6001, max: 6500, price: 200 },
+                            { min: 6501, max: 7000, price: 300 },
+                            { min: 7001, max: 7500, price: 350 },
+                            { min: 7501, max: 8000, price: 400 },
+                            { min: 8001, max: 8500, price: 500 },
+                            { min: 8501, max: 9000, price: 600 },
+                            { min: 9001, max: 9500, price: 800 },
+                            { min: 9501, max: 10000, price: 1000 },
+                            { min: 10001, max: 10500, price: 1200 },
+                            { min: 10501, max: 11000, price: 1500 },
+                            { min: 11001, max: 11500, price: 2000 },
+                            { min: 11501, max: 12000, price: 2500 },
+                            { min: 12001, max: 12500, price: 3500 },
+                            { min: 12501, max: 13000, price: 4000 },
+                        ]
+                    },
+                    options: [
+                        { key: "duo", label: "ДУО ИГРЫ (+100%)", multiplier: 1.00 },
+                        { key: "trophy", label: "ТРОФЕЙ < 40 LVL", multiplier: 0.50 },
+                        { key: "heroes", label: "НА ВАШИХ ПЕРСОНАЖАХ", multiplier: 0.30 },
+                        { key: "position", label: "НА ВАШЕЙ ПОЗИЦИИ", multiplier: 0.50 },
+                        { key: "stream", label: "ИГРАТЬ СО СТРИМОМ", multiplier: 0.25 },
+                        { key: "behavior8k", label: "ПОРЯДОЧНОСТЬ < 8000", multiplier: 0.20 },
+                        { key: "behavior6k", label: "ПОРЯДОЧНОСТЬ < 6000", multiplier: 0.40 },
+                    ],
+                    calculatePrice: function(basePrice, units, selectedOptions, currentMmr) {
+                        let totalMultiplier = 1.0;
+                        selectedOptions.forEach(optKey => {
+                            const opt = this.options.find(o => o.key === optKey);
+                            if (opt) totalMultiplier += opt.multiplier;
+                        });
+                        // Цена = количество_матчей * цена_за_матч * мультипликатор
+                        return units * basePrice * totalMultiplier;
+                    }
+                },
+                low_priority: {
+                    name: "Отмыв Low Priority",
+                    type: "dota2",
+                    subtype: "low_priority",
+                    // max: 5 - как вы просили
+                    slider: { min: 1, max: 5, step: 1, unit: "games", displayUnit: "ИГР", valueDisplay: (v) => {
+                        const n = parseInt(v,10);
+                        const mod10 = n % 10;
+                        const mod100 = n % 100;
+                        let word = 'игр';
+                        if (mod100 < 11 || mod100 > 14) {
+                            if (mod10 === 1) word = 'игра';
+                            else if (mod10 >=2 && mod10 <=4) word = 'игры';
+                        }
+                        return `${n} ${word}`;
+                    } },
+                    pricePerUnit: {
+                        client: [
+                            { min: 0, max: 5600, price: 100 },
+                            { min: 5601, max: 8000, price: 200 },
+                            { min: 8001, max: 99999, price: 300 },
+                        ],
+                        booster: [
+                            { min: 0, max: 5600, price: 40 },
+                            { min: 5601, max: 8000, price: 80 },
+                            { min: 8001, max: 99999, price: 100 },
+                        ],
+                        pfb: [
+                            { min: 0, max: 5600, price: 50 },
+                            { min: 5601, max: 8000, price: 150 },
+                            { min: 8001, max: 99999, price: 200 },
+                        ]
+                    },
+                    options: [
+                        { key: "duo", label: "ДУО ИГРЫ", multiplier: 0.50 },
+                        { key: "trophy", label: "ТРОФЕЙ < 40 LVL", multiplier: 0.50 },
+                        { key: "heroes", label: "НА ВАШИХ ПЕРСОНАЖАХ", multiplier: 0.30 },
+                        { key: "position", label: "НА ВАШЕЙ ПОЗИЦИИ", multiplier: 0.50 },
+                        { key: "stream", label: "ИГРАТЬ СО СТРИМОМ", multiplier: 0.25 },
+                        { key: "behavior8k", label: "ПОРЯДОЧНОСТЬ < 8000", multiplier: 0.20 },
+                        { key: "behavior6k", label: "ПОРЯДОЧНОСТЬ < 6000", multiplier: 0.40 },
+                    ],
+                    calculatePrice: function(basePrice, units, selectedOptions, currentMmr) {
+                        let totalMultiplier = 1.0;
+                        selectedOptions.forEach(optKey => {
+                            const opt = this.options.find(o => o.key === optKey);
+                            if (opt) totalMultiplier += opt.multiplier;
+                        });
+                        // Цена = количество_игр * цена_за_игру * мультипликатор
+                        // Цена за игру зависит от currentMmr
+                        const pricePerGame = this.pricePerUnit.client.find(r => currentMmr >= r.min && currentMmr <= r.max)?.price || 0;
+                        return units * pricePerGame * totalMultiplier;
+                    }
+                },
+                unranked: {
+                    name: "АНРАНКЕД ИГРЫ (TURBO, ALLPICK)",
+                    type: "dota2",
+                    subtype: "unranked",
+                    // убираем лимит 100, оставить ограничение только для калибровки
+                    slider: { min: 1, max: 100, step: 1, unit: "games", displayUnit: "ИГР", valueDisplay: (v) => `${v} ИГР` },
+                    pricePerUnit: {
+                        client: [
+                            { min: 0, max: 5600, price: 100 },
+                            { min: 5601, max: 8000, price: 200 },
+                            { min: 8001, max: 99999, price: 300 },
+                        ],
+                        booster: [
+                            { min: 0, max: 5600, price: 40 },
+                            { min: 5601, max: 8000, price: 80 },
+                            { min: 8001, max: 99999, price: 100 },
+                        ],
+                        pfb: [
+                            { min: 0, max: 5600, price: 50 },
+                            { min: 5601, max: 8000, price: 150 },
+                            { min: 8001, max: 99999, price: 200 },
+                        ]
+                    },
+                    options: [
+                        { key: "duo", label: "ДУО ИГРЫ", multiplier: 0.50 },
+                        { key: "trophy", label: "ТРОФЕЙ < 40 LVL", multiplier: 0.50 },
+                        { key: "heroes", label: "НА ВАШИХ ПЕРСОНАЖАХ", multiplier: 0.30 },
+                        { key: "position", label: "НА ВАШЕЙ ПОЗИЦИИ", multiplier: 0.50 },
+                        { key: "stream", label: "ИГРАТЬ СО СТРИМОМ", multiplier: 0.25 },
+                        { key: "behavior8k", label: "ПОРЯДОЧНОСТЬ < 8000", multiplier: 0.20 },
+                        { key: "behavior6k", label: "ПОРЯДОЧНОСТЬ < 6000", multiplier: 0.40 },
+                    ],
+                    calculatePrice: function(basePrice, units, selectedOptions, currentMmr) {
+                        let totalMultiplier = 1.0;
+                        selectedOptions.forEach(optKey => {
+                            const opt = this.options.find(o => o.key === optKey);
+                            if (opt) totalMultiplier += opt.multiplier;
+                        });
+                        const pricePerGame = this.pricePerUnit.client.find(r => currentMmr >= r.min && currentMmr <= r.max)?.price || 0;
+                        return units * pricePerGame * totalMultiplier;
+                    }
+                },
+                play_hours_bulk: {
+                    name: "100 ЧАСОВ НА АККАУНТЕ",
+                    type: "dota2",
+                    subtype: "play_hours_bulk",
+                    // теперь слайдер представляет часы (1..100)
+                    slider: { min: 1, max: 100, step: 1, unit: "hours", displayUnit: "ЧАС", valueDisplay: (v) => {
+                        const n = parseInt(v,10);
+                        const mod10 = n % 10;
+                        const mod100 = n % 100;
+                        let word = 'часов';
+                        if (mod100 < 11 || mod100 > 14) {
+                            if (mod10 === 1) word = 'час';
+                            else if (mod10 >=2 && mod10 <=4) word = 'часа';
+                        }
+                        return `${n} ${word}`;
+                    } },
+                    // цены указаны в пересчёте на 1 час (раньше были за 100 часов)
+                    pricePerUnit: {
+                        client: 8000 / 100,
+                        booster: 5000 / 100,
+                        pfb: 5000 / 100
+                    },
+                    options: [
+                        { key: "duo", label: "ДУО ИГРЫ", multiplier: 0.50 },
+                        { key: "stream", label: "ВКЛЮЧИТЬ СТРИМ", multiplier: 0.25 },
+                        { key: "trophy", label: "ТРОФЕЙ < 40 LVL", multiplier: 0.50 },
+                        { key: "heroes", label: "НА МОИХ ГЕРОЯХ", multiplier: 0.30 },
+                        { key: "position", label: "НА МОЕЙ ПОЗИЦИИ", multiplier: 0.50 },
+                        { key: "behavior8k", label: "ПОРЯДОЧНОСТЬ < 8000", multiplier: 0.20 },
+                        { key: "behavior6k", label: "ПОРЯДОЧНОСТЬ < 6000", multiplier: 0.40 },
+                    ],
+                    calculatePrice: function(basePrice, units, selectedOptions) {
+                        let totalMultiplier = 1.0;
+                        selectedOptions.forEach(optKey => {
+                            const opt = this.options.find(o => o.key === optKey);
+                            if (opt) totalMultiplier += opt.multiplier;
+                        });
+                        return basePrice * totalMultiplier;
+                    }
+                },
+                behavior_score: {
+                    name: "Поднятие порядочности",
+                    type: "dota2",
+                    subtype: "behavior_score",
+                    // Слайдер теперь для количества блоков по +1000
+                    slider: { min: 1, max: 13, step: 1, unit: "blocks", displayUnit: "БЛОКИ +1000", valueDisplay: (v) => `+${v * 1000}` },
+                    pricePerUnit: {
+                        client: [
+                            { min: 0, max: 3000, price: 1500 },
+                            { min: 3001, max: 5600, price: 2000 },
+                            { min: 5601, max: 99999, price: 3000 },
+                        ],
+                        booster: [
+                            { min: 0, max: 3000, price: 800 },
+                            { min: 3001, max: 5600, price: 1200 },
+                            { min: 5601, max: 99999, price: 1800 },
+                        ],
+                        pfb: [
+                            { min: 0, max: 3000, price: 1000 },
+                            { min: 3001, max: 5600, price: 1500 },
+                            { min: 5601, max: 99999, price: 2000 },
+                        ]
+                    },
+                    options: [
+                        { key: "duo", label: "ДУО ИГРЫ", multiplier: 0.50 },
+                        { key: "stream", label: "ВКЛЮЧИТЬ СТРИМ", multiplier: 0.25 },
+                        { key: "trophy", label: "ТРОФЕЙ < 40 LVL", multiplier: 0.50 },
+                        { key: "heroes", label: "НА МОИХ ГЕРОЯХ", multiplier: 0.30 },
+                        { key: "position", label: "НА МОЕЙ ПОЗИЦИИ", multiplier: 0.50 },
+                        { key: "behavior8k", label: "ПОРЯДОЧНОСТЬ < 8000", multiplier: 0.20 },
+                        { key: "behavior6k", label: "ПОРЯДОЧНОСТЬ < 6000", multiplier: 0.40 },
+                    ],
+                    calculatePrice: function(basePrice, units, selectedOptions, currentMmr) {
+                        // units - количество блоков по +1000
+                        // basePrice - цена за 1 блок, зависит от currentMmr
+                        const pricePerBlock = this.pricePerUnit.client.find(r => currentMmr >= r.min && currentMmr <= r.max)?.price || 0;
+                        return units * pricePerBlock;
+                    }
+                },
+                battle_cup: {
+                    name: "Победа в боевом кубке",
+                    type: "dota2",
+                    subtype: "battle_cup",
+                    slider: { min: 3, max: 8, step: 1, unit: "tier", displayUnit: "ТИР", valueDisplay: (v) => `${v} ТИР` },
+                    pricePerUnit: {
+                        client: [
+                            { min: 3, max: 3, price: 300 },
+                            { min: 4, max: 4, price: 400 },
+                            { min: 5, max: 5, price: 500 },
+                            { min: 6, max: 6, price: 600 },
+                            { min: 7, max: 7, price: 700 },
+                            { min: 8, max: 8, price: 1500 },
+                        ],
+                        booster: [
+                            { min: 3, max: 3, price: 150 },
+                            { min: 4, max: 4, price: 200 },
+                            { min: 5, max: 5, price: 250 },
+                            { min: 6, max: 6, price: 300 },
+                            { min: 7, max: 7, price: 350 },
+                            { min: 8, max: 8, price: 500 },
+                        ],
+                        pfb: [
+                            { min: 3, max: 3, price: 200 },
+                            { min: 4, max: 4, price: 250 },
+                            { min: 5, max: 5, price: 300 },
+                            { min: 6, max: 6, price: 400 },
+                            { min: 7, max: 7, price: 500 },
+                            { min: 8, max: 8, price: 1000 },
+                        ]
+                    },
+                    options: [
+                        { key: "duo", label: "ДУО ИГРЫ", multiplier: 0.50 },
+                        { key: "trophy", label: "ТРОФЕЙ < 40 LVL", multiplier: 0.50 },
+                        { key: "heroes", label: "НА ВАШИХ ПЕРСОНАЖАХ", multiplier: 0.30 },
+                        { key: "position", label: "НА ВАШЕЙ ПОЗИЦИИ", multiplier: 0.50 },
+                        { key: "stream", label: "ИГРАТЬ СО СТРИМОМ", multiplier: 0.25 },
+                        { key: "behavior8k", label: "ПОРЯДОЧНОСТЬ < 8000", multiplier: 0.20 },
+                        { key: "behavior6k", label: "ПОРЯДОЧНОСТЬ < 6000", multiplier: 0.40 },
+                    ],
+                    calculatePrice: function(basePrice, units, selectedOptions, currentMmr) {
+                        // units - тир кубка (3-8)
+                        // Находим цену для конкретного тира
+                        const tierPrice = this.pricePerUnit.client.find(t => t.min === units && t.max === units)?.price || 0;
+                        let totalMultiplier = 1.0;
+                        selectedOptions.forEach(optKey => {
+                            const opt = this.options.find(o => o.key === optKey);
+                            if (opt) totalMultiplier += opt.multiplier;
+                        });
+                        return tierPrice * totalMultiplier;
+                    }
+                }
+            }
+        };
+
+        // --- ДАННЫЕ О РАНГАХ (из вашего изображения) ---
+        const ranksData = [
+            { name: "Herald 1", minMmr: 0, maxMmr: 153, icon: "herald_1.png" },
+            { name: "Herald 2", minMmr: 154, maxMmr: 307, icon: "herald_2.png" },
+            { name: "Herald 3", minMmr: 308, maxMmr: 461, icon: "herald_3.png" },
+            { name: "Herald 4", minMmr: 462, maxMmr: 615, icon: "herald_4.png" },
+            { name: "Herald 5", minMmr: 616, maxMmr: 769, icon: "herald_5.png" },
+            { name: "Guardian 1", minMmr: 770, maxMmr: 923, icon: "guardian_1.png" },
+            { name: "Guardian 2", minMmr: 924, maxMmr: 1077, icon: "guardian_2.png" },
+            { name: "Guardian 3", minMmr: 1078, maxMmr: 1231, icon: "guardian_3.png" },
+            { name: "Guardian 4", minMmr: 1232, maxMmr: 1385, icon: "guardian_4.png" },
+            { name: "Guardian 5", minMmr: 1386, maxMmr: 1539, icon: "guardian_5.png" },
+            { name: "Crusader 1", minMmr: 1540, maxMmr: 1693, icon: "crusader_1.png" },
+            { name: "Crusader 2", minMmr: 1694, maxMmr: 1847, icon: "crusader_2.png" },
+            { name: "Crusader 3", minMmr: 1848, maxMmr: 2001, icon: "crusader_3.png" },
+            { name: "Crusader 4", minMmr: 2002, maxMmr: 2155, icon: "crusader_4.png" },
+            { name: "Crusader 5", minMmr: 2156, maxMmr: 2309, icon: "crusader_5.png" },
+            { name: "Archon 1", minMmr: 2310, maxMmr: 2463, icon: "archon_1.png" },
+            { name: "Archon 2", minMmr: 2464, maxMmr: 2617, icon: "archon_2.png" },
+            { name: "Archon 3", minMmr: 2618, maxMmr: 2771, icon: "archon_3.png" },
+            { name: "Archon 4", minMmr: 2772, maxMmr: 2925, icon: "archon_4.png" },
+            { name: "Archon 5", minMmr: 2926, maxMmr: 3079, icon: "archon_5.png" },
+            { name: "Legend 1", minMmr: 3080, maxMmr: 3233, icon: "legend_1.png" },
+            { name: "Legend 2", minMmr: 3234, maxMmr: 3387, icon: "legend_2.png" },
+            { name: "Legend 3", minMmr: 3388, maxMmr: 3541, icon: "legend_3.png" },
+            { name: "Legend 4", minMmr: 3542, maxMmr: 3695, icon: "legend_4.png" },
+            { name: "Legend 5", minMmr: 3696, maxMmr: 3849, icon: "legend_5.png" },
+            { name: "Ancient 1", minMmr: 3850, maxMmr: 4003, icon: "ancient_1.png" },
+            { name: "Ancient 2", minMmr: 4004, maxMmr: 4157, icon: "ancient_2.png" },
+            { name: "Ancient 3", minMmr: 4158, maxMmr: 4311, icon: "ancient_3.png" },
+            { name: "Ancient 4", minMmr: 4312, maxMmr: 4465, icon: "ancient_4.png" },
+            { name: "Ancient 5", minMmr: 4466, maxMmr: 4619, icon: "ancient_5.png" },
+            { name: "Divine 1", minMmr: 4620, maxMmr: 4819, icon: "divine_1.png" },
+            { name: "Divine 2", minMmr: 4820, maxMmr: 5019, icon: "divine_2.png" },
+            { name: "Divine 3", minMmr: 5020, maxMmr: 5219, icon: "divine_3.png" },
+            { name: "Divine 4", minMmr: 5220, maxMmr: 5419, icon: "divine_4.png" },
+            { name: "Divine 5", minMmr: 5420, maxMmr: 99999, icon: "divine_5.png" }, // Для Immortal и Radiant используем Divine 5 как fallback
+            // Значения для Immortal и Radiant не указаны в таблице, поэтому они будут отображаться как "Divine 5"
+        ];
+
+        // --- DOM ЭЛЕМЕНТЫ ---
+        const serviceButtonsContainer = document.getElementById('serviceButtons');
+        const hoursSlider = document.getElementById('hoursSlider');
+        const hoursDisplay = document.getElementById('hoursDisplay');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const finalPriceElement = document.getElementById('finalPrice');
+        const clientPriceElement = document.getElementById('clientPrice');
+        const boosterPriceElement = document.getElementById('boosterPrice');
+        const currentMmrInput = document.getElementById('currentMmrInput');
+        const targetMmrInput = document.getElementById('targetMmrInput');
+    const targetMmrInputGroup = document.getElementById('targetMmrInputGroup');
+    const currentMmrGroup = document.getElementById('currentMmrGroup');
+        const currentRankDisplay = document.getElementById('currentRankDisplay');
+        const targetRankDisplay = document.getElementById('targetRankDisplay');
+    const behaviorMmrInputGroup = document.getElementById('behaviorMmrInputGroup');
+    const behaviorCurrentMmrInput = document.getElementById('behaviorCurrentMmrInput');
+    const behaviorHint = document.getElementById('behaviorHint');
+    const bannerTicker = document.getElementById('bannerTicker');
+
+        // --- СОСТОЯНИЕ ---
+        let currentServiceKey = 'boost'; // default
+        let currentServiceData = services.dota2[currentServiceKey];
+        let currentUnits = currentServiceData.slider.min;
+        let selectedOptions = new Set();
+        let currentMmrValue = 0; // Значение из поля ввода начального MMR
+        let targetMmrValue = 0; // Значение из поля ввода конечного MMR (для буста)
+
+        // --- ФУНКЦИИ ---
+        function initializeUI() {
+            renderServiceButtons();
+            updateServiceUI();
+            updateDisplay();
+        }
+
+        function renderServiceButtons() {
+            serviceButtonsContainer.innerHTML = '';
+            Object.entries(services.dota2).forEach(([key, service]) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.textContent = service.name;
+                btn.dataset.service = key;
+                btn.addEventListener('click', () => {
+                    currentServiceKey = key;
+                    currentServiceData = services.dota2[currentServiceKey];
+                    currentUnits = currentServiceData.slider.min;
+                    selectedOptions.clear();
+                    updateServiceUI();
+                    updateDisplay();
+                    // mark active
+                    serviceButtonsContainer.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+                if (key === currentServiceKey) btn.classList.add('active');
+                serviceButtonsContainer.appendChild(btn);
+            });
+        }
+
+        function updateServiceUI() {
+            const cfg = currentServiceData.slider || {};
+            hoursSlider.min = cfg.min || 0;
+            hoursSlider.step = cfg.step || 1;
+            // Для некоторых услуг (например behavior_score) максимальное значение зависит от currentMmrValue
+            hoursSlider.value = currentUnits;
+
+            // Если это поднятие порядочности, ограничим максимальное количество блоков так, чтобы целевой MMR не превышал 12000
+            if (currentServiceKey === 'behavior_score') {
+                const cfgMax = cfg.max || 13;
+                // каждый блок = +1000
+                let maxBlocksByCap = Math.floor((12000 - (currentMmrValue || 0)) / 1000);
+                if (isNaN(maxBlocksByCap) || maxBlocksByCap < 0) maxBlocksByCap = 0;
+                // allowedMax = min(cfgMax, maxBlocksByCap)
+                const allowedMax = Math.min(cfgMax, maxBlocksByCap);
+                if (allowedMax <= 0) {
+                    // запретить выбор (нет доступных блоков)
+                    hoursSlider.min = 0;
+                    hoursSlider.max = 0;
+                    hoursSlider.value = 0;
+                    hoursSlider.disabled = true;
+                } else {
+                    hoursSlider.disabled = false;
+                    hoursSlider.min = cfg.min || 1;
+                    hoursSlider.max = allowedMax;
+                    if (parseInt(hoursSlider.value, 10) > allowedMax) hoursSlider.value = allowedMax;
+                }
+            } else {
+                hoursSlider.disabled = false;
+                hoursSlider.max = cfg.max || 100;
+                hoursSlider.min = cfg.min || 0;
+            }
+
+            // Показываем/скрываем поля MMR в зависимости от услуги
+            if (currentServiceKey === 'boost') {
+                targetMmrInputGroup.style.display = 'block';
+                behaviorMmrInputGroup.style.display = 'none';
+                // Для буста слайдер управляет конечным MMR
+                hoursSlider.value = currentMmrValue + 30; // Установим разумное значение по умолчанию (шаг 30)
+                targetMmrValue = parseInt(hoursSlider.value);
+                targetMmrInput.value = targetMmrValue;
+            } else {
+                targetMmrInputGroup.style.display = 'none';
+                if (currentServiceKey === 'behavior_score') {
+                    behaviorMmrInputGroup.style.display = 'block';
+                } else {
+                    behaviorMmrInputGroup.style.display = 'none';
+                }
+                // Для других услуг слайдер управляет количеством
+                hoursSlider.value = currentUnits;
+            }
+
+            // Показывать поле "Начальный MMR" только для Boost и Calibration
+            if (currentMmrGroup) {
+                if (currentServiceKey === 'boost' || currentServiceKey === 'calibration') {
+                    currentMmrGroup.style.display = '';
+                } else {
+                    currentMmrGroup.style.display = 'none';
+                }
+            }
+
+            // Показывать блок опций, если они определены в конфиге текущей услуги
+            if (currentServiceData && Array.isArray(currentServiceData.options) && currentServiceData.options.length > 0) {
+                renderOptions();
+                optionsContainer.style.display = '';
+            } else {
+                optionsContainer.innerHTML = '';
+                optionsContainer.style.display = 'none';
+            }
+            // Баннер показываем только на вкладках Boost и Calibration
+            if (bannerTicker) {
+                if (currentServiceKey === 'boost' || currentServiceKey === 'calibration') bannerTicker.style.display = '';
+                else bannerTicker.style.display = 'none';
+            }
+
+            // Поведение: показываем подсказку при вводе порядочности
+            if (currentServiceKey === 'behavior_score') {
+                if (behaviorHint) behaviorHint.style.display = '';
+            } else {
+                if (behaviorHint) behaviorHint.style.display = 'none';
+            }
+        }
+
+        function renderOptions() {
+            optionsContainer.innerHTML = '';
+            (currentServiceData.options||[]).forEach(opt => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.dataset.option = opt.key;
+                if (selectedOptions.has(opt.key)) div.classList.add('option-checked');
+                div.innerHTML = `<div class="option-icon">✓</div><span>${opt.label}</span><span style="opacity:.8">+${(opt.multiplier*100).toFixed(0)}%</span>`;
+                div.addEventListener('click', () => {
+                    if (selectedOptions.has(opt.key)) { selectedOptions.delete(opt.key); div.classList.remove('option-checked'); }
+                    else { selectedOptions.add(opt.key); div.classList.add('option-checked'); }
+                    updateDisplay();
+                });
+                optionsContainer.appendChild(div);
+            });
+        }
+
+        function getBasePriceForUnits(units, priceStructure) {
+            if (Array.isArray(priceStructure)) {
+                const rng = priceStructure.find(r => units >= r.min && units <= r.max);
+                return rng ? rng.price : 0;
+            }
+            return priceStructure || 0;
+        }
+
+        function calculatePrice() {
+            // Используем цену для клиента для базового расчета
+            const clientPriceStructure = currentServiceData.pricePerUnit.client;
+            let basePrice = getBasePriceForUnits(currentUnits, clientPriceStructure);
+
+            // Важно: передаем currentMmrValue и targetMmrValue в calculatePrice
+            return currentServiceData.calculatePrice(basePrice, currentUnits, Array.from(selectedOptions), currentMmrValue, targetMmrValue);
+        }
+
+        function calculatePriceForClient() {
+            const clientPriceStructure = currentServiceData.pricePerUnit.client;
+            let basePrice = getBasePriceForUnits(currentUnits, clientPriceStructure);
+            return currentServiceData.calculatePrice(basePrice, currentUnits, Array.from(selectedOptions), currentMmrValue, targetMmrValue);
+        }
+
+        function calculatePriceForBooster() {
+            const boosterPriceStructure = currentServiceData.pricePerUnit.booster;
+            let basePrice = getBasePriceForUnits(currentUnits, boosterPriceStructure);
+            return currentServiceData.calculatePrice(basePrice, currentUnits, Array.from(selectedOptions), currentMmrValue, targetMmrValue);
+        }
+
+        // Функция для определения ранга по MMR (точная по вашему изображению)
+        function getRankByMmr(mmr) {
+            for (const rank of ranksData) {
+                if (mmr >= rank.minMmr && mmr <= rank.maxMmr) {
+                    return rank;
+                }
+            }
+            // Если MMR выше максимального, возвращаем последний доступный ранг (Divine 5)
+            return ranksData[ranksData.length - 1];
+        }
+
+        // Функция для обновления отображения ранга
+        function updateRankDisplay(mmr, displayElement) {
+            const rank = getRankByMmr(mmr);
+            const rankIconElement = displayElement.querySelector('.rank-icon');
+            const rankNameElement = displayElement.querySelector('.rank-name');
+            const rankMmrElement = displayElement.querySelector('.rank-mmr');
+
+            // Исправленный путь к файлу иконки (относительно этой страницы)
+            const iconPath = `../assets/avatars/New folder (2)/${rank.icon}`;
+            rankIconElement.innerHTML = `<img src="${iconPath}" alt="${rank.name}" style="width:100%;height:100%;object-fit:contain;">`;
+            rankNameElement.textContent = rank.name;
+            rankMmrElement.textContent = `${rank.minMmr} - ${rank.maxMmr} MMR`;
+        }
+
+        function updateDisplay() {
+            // Обновляем currentUnits в зависимости от услуги
+            if (currentServiceKey === 'boost') {
+                // Для буста currentUnits - это разница между конечным и начальным MMR
+                targetMmrValue = parseInt(targetMmrInput.value) || currentMmrValue;
+                if (targetMmrValue < currentMmrValue) {
+                    targetMmrValue = currentMmrValue;
+                    targetMmrInput.value = targetMmrValue;
+                }
+                currentUnits = targetMmrValue - currentMmrValue;
+                hoursSlider.value = targetMmrValue;
+            } else {
+                // Для других услуг currentUnits - это значение слайдера
+                currentUnits = parseInt(hoursSlider.value,10);
+            }
+
+            const displayFn = (currentServiceData.slider && currentServiceData.slider.valueDisplay) || (v=>v);
+            hoursDisplay.textContent = displayFn(currentUnits);
+
+            // Обновляем отображение рангов
+            updateRankDisplay(currentMmrValue, currentRankDisplay);
+            if (currentServiceKey === 'boost') {
+                updateRankDisplay(targetMmrValue, targetRankDisplay);
+            } else {
+                // Для других услуг показываем начальный MMR в поле конечного ранга
+                updateRankDisplay(currentMmrValue, targetRankDisplay);
+            }
+
+            const clientPrice = calculatePriceForClient();
+            const boosterPrice = calculatePriceForBooster();
+
+            clientPriceElement.textContent = clientPrice.toLocaleString('ru-RU', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' ₽';
+            boosterPriceElement.textContent = boosterPrice.toLocaleString('ru-RU', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' ₽';
+
+            // Итоговая цена (клиента) для старой логики (если нужна)
+            finalPriceElement.textContent = clientPrice.toLocaleString('ru-RU', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' ₽';
+            // Обновляем визуальное заполнение трека слайдера
+            updateSliderFill(hoursSlider);
+        }
+
+        // --- ОБРАБОТЧИКИ ---
+        hoursSlider.addEventListener('input', () => {
+            if (currentServiceKey === 'boost') {
+                // Если услуга буст, слайдер устанавливает конечный MMR
+                targetMmrValue = parseInt(hoursSlider.value);
+                targetMmrInput.value = targetMmrValue;
+            }
+            updateSliderFill(hoursSlider);
+            updateDisplay();
+        });
+
+        currentMmrInput.addEventListener('input', () => {
+            currentMmrValue = parseInt(currentMmrInput.value) || 0;
+            if (currentServiceKey === 'boost' && targetMmrValue < currentMmrValue) {
+                targetMmrValue = currentMmrValue;
+                targetMmrInput.value = targetMmrValue;
+                hoursSlider.value = targetMmrValue;
+            }
+            updateDisplay();
+        });
+
+        targetMmrInput.addEventListener('input', () => {
+            targetMmrValue = parseInt(targetMmrInput.value) || currentMmrValue;
+            if (targetMmrValue < currentMmrValue) {
+                targetMmrValue = currentMmrValue;
+                targetMmrInput.value = targetMmrValue;
+            }
+            hoursSlider.value = targetMmrValue;
+            updateSliderFill(hoursSlider);
+            updateDisplay();
+        });
+
+        // Обновление визуального заполнения для range input
+        function updateSliderFill(el) {
+            if (!el) return;
+            const min = parseFloat(el.min) || 0;
+            const max = parseFloat(el.max) || 100;
+            const val = parseFloat(el.value) || 0;
+            const pct = (val - min) / (max - min) * 100;
+            // Устанавливаем линейный градиент с заполнением до pct
+            el.style.background = `linear-gradient(90deg, rgba(0,247,255,0.28) ${pct}%, rgba(255,255,255,0.06) ${pct}%)`;
+        }
+
+        behaviorCurrentMmrInput.addEventListener('input', () => {
+            // Обновляем currentMmrValue, так как оно используется в расчетах
+            currentMmrValue = parseInt(behaviorCurrentMmrInput.value) || 0;
+            updateDisplay();
+        });
+
+        // При нажатии Enter в поле порядочности применяем значение и пересчитываем UI
+        behaviorCurrentMmrInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                currentMmrValue = parseInt(behaviorCurrentMmrInput.value) || 0;
+                // Обновим UI и ограничения сразу
+                updateServiceUI();
+                updateDisplay();
+            }
+        });
+
+        // --- ИНИЦИАЛИЗАЦИЯ ---
+        initializeUI();
+        // Инициализация года в футере
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+    <script src="../app.js"></script>
+    <script src="../anim.js"></script>
+</body>
+</html>
+
